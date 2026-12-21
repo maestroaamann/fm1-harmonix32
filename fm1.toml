@@ -1,0 +1,19 @@
+name = "HARMONIX32"
+id_prefix = "FM-1_69"
+author = "Antigravity"
+licence = "MPL-2.0"
+tagline = "Kawai K5000-style 32-harmonic additive synthesizer with live 32-bar spectrum analyzer, spectral formant filter, inharmonic stretch, and shimmer reverb"
+description = "True 32-harmonic additive synthesizer for M-VAVE FM-1 featuring dual-spectrum morphing across 12 harmonic profiles, Odd/Even balance, Spectral Tilt, Harmonic Comb, Formant Filter, real-time Inharmonic Stretch for glass bells and singing bowls, live 32-bar animated spectrum analyzer, Stereo Chorus, Delay, Shimmer Reverb, 40 factory presets, and 64 saveable user slots."
+tags = ["synth", "ambient", "chords", "experimental"]
+install = "https://github.com/maestroaamann/fm1-harmonix32/releases/latest"
+repo = "https://github.com/maestroaamann/fm1-harmonix32"
+screenshot = "docs/img/screen-home.png"
+
+sources = ["dsp/hx_dsp.c"]
+include = ["dsp"]
+o2 = ["dsp/hx_dsp.c"]
+
+ble = true
+ble_stack = "own"
+ble_pairing = true
+companion = true

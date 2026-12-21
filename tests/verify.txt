@@ -1,0 +1,120 @@
+# HARMONIX-32 host simulator verification suite
+wait 900
+expect slot 0
+expect page 0
+expect stretch 42
+
+# 1. Play 6-voice chord on P00 (K5000 GLASS) & capture live 32-bar harmonic spectrum
+wav k5000_glass.wav
+midi 90 32 68
+midi 90 39 64
+midi 90 40 6C
+midi 90 45 70
+midi 90 47 6A
+midi 90 4C 68
+wait 240
+expect voices 6
+shot screen-home.png
+wait 380
+midi 80 32 00
+midi 80 39 00
+midi 80 40 00
+midi 80 45 00
+midi 80 47 00
+midi 80 4C 00
+wait 420
+wavstop
+expect peak_db_min -26
+
+# 2. P10 (SPECTR DAWN): Evolving 32-Harmonic Spectral Formant + Shimmer Pad
+midi C0 0A 00
+wait 50
+expect slot 10
+expect shimmer 56
+wav spectr_dawn.wav
+midi 90 30 68
+midi 90 37 64
+midi 90 3C 6C
+midi 90 40 6A
+wait 520
+midi 80 30 00
+midi 80 37 00
+midi 80 3C 00
+midi 80 40 00
+wait 480
+wavstop
+expect peak_db_min -26
+
+# 3. P13 (COMB SWEEPR): Deep Harmonic Comb ripples across 32 bars
+midi C0 0D 00
+wait 50
+expect slot 13
+expect comb 86
+wav comb_sweep.wav
+midi 90 39 6C
+midi 90 40 6A
+midi 90 43 6E
+wait 450
+midi 80 39 00
+midi 80 40 00
+midi 80 43 00
+wait 380
+wavstop
+expect peak_db_min -26
+
+# 4. Inspect SPEC 1/2 & FORMANT screens, tweak Morph, save to User U04 (slot 44) & reboot
+midi C0 00 00
+wait 50
+tap EDIT
+wait 60
+expect page 1
+turn K3 5
+wait 60
+expect morph 44
+expect dirty 1
+shot screen-spec.png
+
+tap SEL
+wait 60
+expect page 3
+shot screen-fmt.png
+
+tap SAVE
+wait 50
+expect savemode 1
+turn PRESET 4
+turn K1 1
+wait 50
+shot screen-save.png
+tap SAVE
+wait 80
+expect savemode 0
+expect dirty 0
+expect slot 44
+reboot
+wait 900
+expect slot 44
+expect morph 44
+
+# 5. SEQ bank switch -> Factory P04 (CELEST HARP) untouched!
+tap SEQ
+wait 60
+expect slot 4
+
+# 6. Built-in demo playback + MIDI CC control
+midi C0 00 00
+wait 40
+tap PLAY
+wait 60
+expect demo 1
+wav demo.wav
+wait 850
+wavstop
+expect peak_db_min -26
+tap PLAY
+wait 40
+expect demo 0
+
+midi B0 47 7F
+wait 40
+expect morph 100
