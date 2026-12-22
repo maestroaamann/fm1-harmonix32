@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "id": "harmonix32",
+  "name": "HARMONIX-32",
+  "author": "Maestro Aamann",
+  "license": "MPL-2.0",
+  "tagline": "Kawai K5000-style 32-harmonic additive synthesizer with live 32-bar spectrum analyzer, spectral formant filter, inharmonic stretch, and shimmer reverb",
+  "description": "True 32-harmonic additive synthesizer for M-VAVE FM-1 featuring dual-spectrum morphing across 12 harmonic profiles, Odd/Even balance, Spectral Tilt, Harmonic Comb, Formant Filter, real-time Inharmonic Stretch for glass bells and singing bowls, live 32-bar animated spectrum analyzer, Stereo Chorus, Delay, Shimmer Reverb, 40 factory presets, and 64 saveable user slots.",
+  "tags": ["synth", "ambient", "chords", "experimental"],
+  "install": "https://github.com/maestroaamann/fm1-harmonix32/releases/latest",
+  "source": "https://github.com/maestroaamann/fm1-harmonix32",
+  "screenshot": "docs/img/screen-home.png",
+  "hardware": {
+    "models": ["FM-1"],
+    "flash": ["856014", "B36014"],
+    "features": ["bluetooth-midi", "usb-audio-in", "usb-audio-out", "velocity", "pressure", "screen-reader", "companion"]
+  }
+}

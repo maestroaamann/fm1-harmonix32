@@ -1,0 +1,10 @@
+{
+  "displayname": "HARMONIX-32",
+  "what": "Kawai K5000 inspired 32-harmonic additive synthesizer with dual-spectrum morphing, spectral tilt, harmonic comb, formant filter, inharmonic stretch, live 32-bar spectrum analyzer, shimmer reverb, 40 factory presets, and 64 user slots.",
+  "author": "Maestro Aamann",
+  "kinds": [
+    "synth"
+  ],
+  "image": "docs/img/screen-home.png",
+  "color": "#60B0FF"
+}
